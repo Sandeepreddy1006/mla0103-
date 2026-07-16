@@ -1,0 +1,21 @@
+graph = {
+    1: [2, 3],
+    2: [4, 5],
+    3: [6],
+    4: [],
+    5: [],
+    6: []
+}
+
+visited = []
+
+def dfs(node):
+    if node not in visited:
+        print(node, end=" ")
+        visited.append(node)
+
+        for neighbor in graph[node]:
+            dfs(neighbor)
+
+print("DFS:")
+dfs(1)
